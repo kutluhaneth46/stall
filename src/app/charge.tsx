@@ -15,9 +15,9 @@ import { cryptoAmount, fmtFiat } from '@/lib/format'
 import { useT } from '@/lib/i18n'
 import { announcePaid } from '@/lib/notify'
 import { getSale, patchSale, useSales } from '@/lib/sales'
-import { encodeTransferRequest, newReference, parseTransferRequest } from '@/lib/solana-pay'
+import { encodeTransferRequest, findAndValidatePayment, newReference, parseTransferRequest } from '@/lib/solana-pay'
 import { C, MONO } from '@/lib/theme'
-import { NotEnoughSol, payWithWallet, waitForPayment } from '@/lib/wallet-pay'
+import { NotEnoughSol, payWithWallet } from '@/lib/wallet-pay'
 
 export default function Charge() {
   useKeepAwake()
@@ -36,21 +36,31 @@ export default function Charge() {
   const [error, setError] = useState<string | null>(null)
   const done = useRef(false)
 
-  // Watch devnet for the payment carrying this sale's reference.
+  // Watch devnet for the payment carrying this sale's reference, or the reference of a recent earlier quote.
   useEffect(() => {
     if (!sale || sale.status !== 'pending') return
     const signal = { aborted: false }
-    const req = parseTransferRequest(sale.url)
+    const quotes = [{ url: sale.url, amount: sale.amount, rate: sale.rate, rateAt: sale.rateAt }, ...(sale.prevQuotes ?? [])]
     ;(async () => {
       while (!signal.aborted) {
-        const found = await waitForPayment(client, req, { timeoutMs: 30_000, signal })
-        if (found && !done.current && !signal.aborted) {
-          done.current = true
-          patchSale(sale.id, { status: 'paid', signature: found.signature, payer: found.payer, paidAt: Date.now() })
-          announcePaid(t('notifTitle'), t('paidBody', { amount: sale.amount, asset: sale.asset, item: sale.item }))
-          router.replace({ pathname: '/receipt', params: { id: sale.id } })
-          return
+        for (const q of quotes) {
+          if (signal.aborted) return
+          let found = null
+          try {
+            found = await findAndValidatePayment(client.rpc as never, parseTransferRequest(q.url))
+          } catch {
+            // devnet RPC hiccup, keep polling
+          }
+          if (found && !done.current && !signal.aborted) {
+            done.current = true
+            const reference = parseTransferRequest(q.url).reference
+            patchSale(sale.id, { status: 'paid', url: q.url, amount: q.amount, rate: q.rate, rateAt: q.rateAt, reference, signature: found.signature, payer: found.payer, paidAt: Date.now() })
+            announcePaid(t('notifTitle'), t('paidBody', { amount: q.amount, asset: sale.asset, item: sale.item }))
+            router.replace({ pathname: '/receipt', params: { id: sale.id } })
+            return
+          }
         }
+        await new Promise((r) => setTimeout(r, 2000))
       }
     })()
     return () => {
@@ -78,7 +88,8 @@ export default function Charge() {
         const old = parseTransferRequest(sale.url)
         const reference = newReference()
         const url = encodeTransferRequest({ ...old, amount, reference })
-        patchSale(sale.id, { amount, rate: unit, rateAt: r.updatedAt, reference, url })
+        const prevQuotes = [{ url: sale.url, amount: sale.amount, rate: sale.rate, rateAt: sale.rateAt }, ...(sale.prevQuotes ?? [])].slice(0, 6)
+        patchSale(sale.id, { amount, rate: unit, rateAt: r.updatedAt, reference, url, prevQuotes })
         setLockSeconds(r.lockSeconds)
         setLeft(r.lockSeconds)
       } catch {

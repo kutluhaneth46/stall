@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { Tabs } from 'expo-router/js-tabs'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useT } from '@/lib/i18n'
 import { C } from '@/lib/theme'
@@ -7,6 +8,7 @@ import { C } from '@/lib/theme'
 /* eslint-disable react/display-name */
 export default function TabsLayout() {
   const { t } = useT()
+  const insets = useSafeAreaInsets()
   const icon =
     (on: keyof typeof Ionicons.glyphMap, off: keyof typeof Ionicons.glyphMap) =>
     ({ color, focused, size }: { color: unknown; focused: boolean; size: number }) => (
@@ -21,7 +23,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: C.muted,
         tabBarHideOnKeyboard: true,
         tabBarLabelStyle: { fontWeight: '700', fontSize: 11, letterSpacing: 0.4 },
-        tabBarStyle: { backgroundColor: C.card, borderTopColor: C.line, borderTopWidth: 1, height: 64, paddingTop: 6 },
+        tabBarStyle: { backgroundColor: C.card, borderTopColor: C.line, borderTopWidth: 1, height: 64 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 6 },
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('tabTill'), tabBarIcon: icon('calculator', 'calculator-outline') }} />

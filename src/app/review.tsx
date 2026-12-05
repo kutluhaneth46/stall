@@ -67,7 +67,17 @@ export default function Review() {
     }
     setPhase('wallet')
     try {
-      const signature = await payWithWallet({ client, payer: payer as Address, req: parsed, getTransactionSigner: wallet.getTransactionSigner })
+      let signature: string | undefined
+      try {
+        signature = await payWithWallet({ client, payer: payer as Address, req: parsed, getTransactionSigner: wallet.getTransactionSigner })
+      } catch (err) {
+        // The wallet session can time out after the transfer was already sent, so the reference decides.
+        if (err instanceof NotEnoughSol || !parsed.reference) throw err
+        setPhase('verify')
+        const late = await waitForPayment(client, parsed, { timeoutMs: 20_000 })
+        if (!late) throw err
+        signature = late.signature
+      }
       setPhase('verify')
       const found = parsed.reference ? await waitForPayment(client, parsed, { timeoutMs: 60_000 }) : null
       const id = newSaleId()

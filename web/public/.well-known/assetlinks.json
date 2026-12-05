@@ -1,0 +1,1 @@
+[{"relation":["delegate_permission/common.handle_all_urls","delegate_permission/common.get_login_creds"],"target":{"namespace":"android_app","package_name":"com.kutluhaneth.stall","sha256_cert_fingerprints":["F6:B2:51:9D:50:87:28:7A:50:59:2D:A6:18:B4:93:BA:D8:06:6B:D0:B4:85:1F:BC:10:5C:92:16:F3:BD:97:3E"]}}]

@@ -20,6 +20,8 @@ export interface Sale {
   recipient: string
   reference?: string
   url: string
+  // Earlier quotes for the same sale, so a payment that lands after a requote still counts
+  prevQuotes?: { url: string; amount: string; rate: number; rateAt: number }[]
   status: 'pending' | 'paid' | 'expired'
   signature?: string
   payer?: string
