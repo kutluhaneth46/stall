@@ -1,0 +1,66 @@
+/* Stall skin on top of New Age: thermal receipt paper, ink and a market awning orange. */
+:root {
+  --paper: #f3efe6; --card: #fffdf8; --ink: #1b1a17; --muted: #6e675c; --line: #d8d0c0; --accent: #e4572e; --paid: #2f7d4f;
+  --bs-body-bg: #f3efe6; --bs-body-color: #1b1a17;
+}
+body { background: var(--paper); color: var(--ink); font-family: Mulish, system-ui, sans-serif; }
+h1, h2, h3, .display-2, .display-5, .font-alt, .navbar-brand { font-family: 'Space Grotesk', system-ui, sans-serif !important; letter-spacing: -0.02em; }
+.text-muted { color: var(--muted) !important; }
+#mainNav { background: rgba(243, 239, 230, 0.92) !important; backdrop-filter: blur(8px); border-bottom: 1px dashed var(--line); padding: 0.8rem 0; }
+#mainNav .nav-link { color: var(--ink) !important; font-weight: 600; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.5rem; color: var(--ink) !important; }
+.brand img { border-radius: 8px; }
+.lang-select { width: auto; background-color: var(--card); border-color: var(--ink); font-family: 'IBM Plex Mono', monospace; }
+.btn-ink { background: var(--ink); color: #fff; border: 0; font-weight: 700; }
+.btn-ink:hover { background: #000; color: #fff; }
+.btn-accent { background: var(--accent); color: #fff; border: 2px solid var(--ink); font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+.btn-accent:hover { background: #cf4a24; color: #fff; transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--ink); }
+.btn-outline-ink { border: 2px solid var(--ink); color: var(--ink); font-weight: 700; background: var(--card); }
+.btn-outline-ink:hover { background: var(--ink); color: #fff; }
+.masthead { background: var(--paper); padding-top: 9.5rem; padding-bottom: 5rem; }
+.eyebrow { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); font-weight: 600; margin-bottom: 1rem; font-size: 0.85rem; }
+.masthead h1 { font-weight: 700; }
+.gradient-start-color { stop-color: #e4572e !important; }
+.gradient-end-color { stop-color: #f2a65a !important; }
+.masthead-device-mockup .shape-1, .masthead-device-mockup .shape-2 { fill: var(--ink) !important; opacity: 0.08; }
+.screen-img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ticker { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+@media (min-width: 992px) { .ticker { justify-content: flex-start; } }
+.tk { font-family: 'IBM Plex Mono', monospace; background: var(--card); border: 1px solid var(--ink); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.9rem; }
+.tk.lock { background: var(--ink); color: #fff; }
+.attr { font-size: 0.75rem; color: var(--muted); font-style: italic; margin-top: 0.4rem; }
+.band { background: var(--ink); padding: 4rem 0; position: relative; }
+.band::before, .band::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: linear-gradient(-45deg, transparent 8px, var(--ink) 0) 0 0 / 16px 12px repeat-x, linear-gradient(45deg, transparent 8px, var(--ink) 0) 0 0 / 16px 12px repeat-x; }
+.band::before { top: -11px; transform: rotate(180deg); }
+.band::after { bottom: -11px; }
+.band-text { color: #fff; font-family: 'Space Grotesk', sans-serif; line-height: 1.35; }
+section { padding: 6rem 0; }
+.bg-paper { background: #ebe5d8; }
+.step { background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 1.6rem; height: 100%; box-shadow: 6px 6px 0 var(--line); }
+.step .num { font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-weight: 600; font-size: 1.6rem; margin-bottom: 0.6rem; }
+.feature { text-align: start; }
+.icon-feature { font-size: 2.6rem; color: var(--accent); }
+.features-device-mockup .circle { fill: url(#circleGradient2); }
+.seeker { background: var(--paper); }
+.receipt { background: var(--card); border: 1px solid var(--line); padding: 1.6rem 1.6rem 2.2rem; font-family: 'IBM Plex Mono', monospace; position: relative; box-shadow: 0 18px 40px rgba(27, 26, 23, 0.12); transform: rotate(-2deg); }
+.receipt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: linear-gradient(-45deg, transparent 7px, var(--card) 0) 0 0 / 14px 10px repeat-x, linear-gradient(45deg, transparent 7px, var(--card) 0) 0 0 / 14px 10px repeat-x; }
+.r-head { text-align: center; border-bottom: 1px dashed var(--line); padding-bottom: 0.8rem; margin-bottom: 0.8rem; font-weight: 600; }
+.r-head img { display: block; margin: 0 auto 0.4rem; border-radius: 8px; }
+.r-head small { color: var(--paid); font-weight: 600; }
+.r-line { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; font-size: 0.95rem; }
+.r-line span:first-child { color: var(--muted); }
+.r-stamp { margin: 1rem auto 0; width: max-content; border: 3px solid var(--paid); color: var(--paid); font-weight: 700; padding: 0.2rem 1rem; text-transform: uppercase; letter-spacing: 0.2em; transform: rotate(-6deg); }
+.tcard { background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 1.4rem; height: 100%; }
+.tcard b { font-family: 'IBM Plex Mono', monospace; background: var(--accent); color: #fff; display: inline-block; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; border-radius: 50%; margin-bottom: 0.8rem; }
+.tcard p { margin: 0; color: var(--ink); }
+.bg-ink { background: var(--ink); }
+.footer { background: var(--paper); border-top: 1px dashed var(--line); }
+.footer .dev { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; }
+.footer .social a { color: var(--ink); font-size: 1.5rem; margin: 0 0.7rem; }
+.footer .social a:hover, .footer a { color: var(--accent); }
+.footer .small a { text-decoration: none; }
+[dir='rtl'] .text-lg-start { text-align: right !important; }
+[dir='rtl'] .feature { text-align: right; }
+.policy { max-width: 760px; margin: 0 auto; padding: 9rem 1.5rem 5rem; }
+.policy h1 { margin-bottom: 1.5rem; }
+.policy p { font-size: 1.05rem; color: var(--ink); }

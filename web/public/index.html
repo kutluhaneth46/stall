@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stall · A pocket point of sale for Solana</title>
+  <meta name="description" content="Stall turns a Solana phone into a point of sale. Price in your own currency, convert with live CoinGecko rates, show a Solana Pay QR and get paid in SOL or USDC." />
+  <meta property="og:title" content="Stall · A pocket point of sale for Solana" />
+  <meta property="og:description" content="Price in your own currency, get paid in SOL or USDC, verified on chain in seconds." />
+  <meta property="og:image" content="https://stall.kutluhaneth.com/assets/img/og.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+  <link href="css/stall.css" rel="stylesheet" />
+</head>
+<body id="page-top">
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+    <div class="container px-4 px-lg-5">
+      <a class="navbar-brand brand" href="#page-top"><img src="assets/img/icon.png" alt="" width="34" height="34" /> Stall</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu"><i class="bi-list"></i></button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto me-3 my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link me-lg-3" href="#how" data-i18n="navHow">How it works</a></li>
+          <li class="nav-item"><a class="nav-link me-lg-3" href="#features" data-i18n="navFeatures">Features</a></li>
+          <li class="nav-item"><a class="nav-link me-lg-3" href="#try" data-i18n="navTry">Try it</a></li>
+        </ul>
+        <select id="lang" class="form-select form-select-sm lang-select me-lg-3 mb-2 mb-lg-0" aria-label="Language"></select>
+        <a class="btn btn-ink rounded-pill px-3" href="#download"><i class="bi-download me-2"></i><span data-i18n="navDownload">Download</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="masthead">
+    <div class="container px-4 px-lg-5">
+      <div class="row gx-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="mb-5 mb-lg-0 text-center text-lg-start">
+            <div class="eyebrow" data-i18n="eyebrow">Point of sale for Solana Mobile</div>
+            <h1 class="display-2 lh-1 mb-3" data-i18n="heroTitle">Take crypto like cash.</h1>
+            <p class="lead fw-normal text-muted mb-4" data-i18n="heroSub">Stall turns your phone into a till. Type the price in your own currency, Stall converts it with live CoinGecko rates, shows a Solana Pay QR and confirms the payment on chain before your customer walks away.</p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+              <a class="btn btn-accent btn-lg rounded-pill px-4" href="https://github.com/kutluhaneth46/stall/releases/latest/download/stall.apk"><i class="bi-android2 me-2"></i><span data-i18n="ctaApk">Download the APK</span></a>
+              <a class="btn btn-outline-ink btn-lg rounded-pill px-4" href="https://github.com/kutluhaneth46/stall"><i class="bi-github me-2"></i><span data-i18n="ctaSource">View the source</span></a>
+            </div>
+            <div class="ticker mt-4" id="ticker" aria-live="polite">
+              <span class="tk"><b>SOL</b> <span id="tSol">…</span></span>
+              <span class="tk"><b>USDC</b> <span id="tUsdc">…</span></span>
+              <span class="tk"><b>SKR</b> <span id="tSkr">…</span></span>
+              <span class="tk lock"><i class="bi-lock-fill"></i> <span id="tLock">…</span></span>
+            </div>
+            <div class="attr" data-i18n="attribution">Price data by CoinGecko</div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="masthead-device-mockup">
+            <svg class="circle" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="circleGradient" gradientTransform="rotate(45)"><stop class="gradient-start-color" offset="0%"></stop><stop class="gradient-end-color" offset="100%"></stop></linearGradient></defs><circle cx="50" cy="50" r="50"></circle></svg>
+            <svg class="shape-1 d-none d-sm-block" viewBox="0 0 240.83 240.83" xmlns="http://www.w3.org/2000/svg"><rect x="-32.54" y="78.39" width="305.92" height="84.05" rx="42.03" transform="translate(120.42 -49.88) rotate(45)"></rect><rect x="-32.54" y="78.39" width="305.92" height="84.05" rx="42.03" transform="translate(-49.88 120.42) rotate(-45)"></rect></svg>
+            <svg class="shape-2 d-none d-sm-block" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50"></circle></svg>
+            <div class="device-wrapper">
+              <div class="device" data-device="iPhoneX" data-orientation="portrait" data-color="black">
+                <div class="screen bg-black"><img class="screen-img" src="assets/img/screen-till.png" alt="Stall till screen" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="text-center band">
+    <div class="container px-4 px-lg-5">
+      <div class="row gx-5 justify-content-center">
+        <div class="col-xl-9">
+          <div class="h2 fs-2 mb-0 band-text" data-i18n="band">The price stays in lira, euro or naira. The crypto amount follows the market, and the payment is checked on chain, not on trust.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section id="how">
+    <div class="container px-4 px-lg-5">
+      <h2 class="display-5 lh-1 mb-5 text-center" data-i18n="howTitle">Three taps from price to paid</h2>
+      <div class="row gx-5">
+        <div class="col-md-4 mb-5"><div class="step"><div class="num">01</div><h3 class="font-alt" data-i18n="s1t">Type the price</h3><p class="text-muted" data-i18n="s1d">Enter the amount in the currency on your price board. Stall shows the SOL or USDC equivalent from CoinGecko as you type.</p></div></div>
+        <div class="col-md-4 mb-5"><div class="step"><div class="num">02</div><h3 class="font-alt" data-i18n="s2t">Show the QR</h3><p class="text-muted" data-i18n="s2d">Stall locks the rate for a short window and shows a Solana Pay QR with a unique reference. Any Solana wallet can scan it, or the buyer can pay on the same phone with Mobile Wallet Adapter.</p></div></div>
+        <div class="col-md-4 mb-5"><div class="step"><div class="num">03</div><h3 class="font-alt" data-i18n="s3t">Get the receipt</h3><p class="text-muted" data-i18n="s3d">The till finds the transaction by its reference, checks the recipient, the token and the amount, then vibrates, notifies you and prints a digital receipt.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="bg-paper">
+    <div class="container px-4 px-lg-5">
+      <div class="row gx-5 align-items-center">
+        <div class="col-lg-8 order-lg-1 mb-5 mb-lg-0">
+          <div class="container-fluid px-lg-5">
+            <div class="row gx-5">
+              <div class="col-md-6 mb-5"><div class="feature"><i class="bi-currency-exchange icon-feature d-block mb-3"></i><h3 class="font-alt" data-i18n="f1t">Fiat first pricing</h3><p class="text-muted mb-0" data-i18n="f1d">Sixteen local currencies, from Turkish lira to Indian rupee. Sellers think in their own money and never do the math.</p></div></div>
+              <div class="col-md-6 mb-5"><div class="feature"><i class="bi-stopwatch icon-feature d-block mb-3"></i><h3 class="font-alt" data-i18n="f2t">Volatility aware price lock</h3><p class="text-muted mb-0" data-i18n="f2d">The quote window shrinks when SOL moves fast and grows when the market is calm. When it expires, Stall quotes again with a fresh reference.</p></div></div>
+              <div class="col-md-6 mb-5 mb-md-0"><div class="feature"><i class="bi-shield-check icon-feature d-block mb-3"></i><h3 class="font-alt" data-i18n="f3t">Verified on chain</h3><p class="text-muted mb-0" data-i18n="f3d">A payment counts only when the right amount reaches the right address. USDC is refused automatically if it drifts off its peg.</p></div></div>
+              <div class="col-md-6"><div class="feature"><i class="bi-receipt-cutoff icon-feature d-block mb-3"></i><h3 class="font-alt" data-i18n="f4t">Day close in your currency</h3><p class="text-muted mb-0" data-i18n="f4d">See today's takings at the rates you sold at and at the live rate, then share the report in one tap.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 order-lg-0">
+          <div class="features-device-mockup">
+            <svg class="circle" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="circleGradient2" gradientTransform="rotate(45)"><stop class="gradient-start-color" offset="0%"></stop><stop class="gradient-end-color" offset="100%"></stop></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#circleGradient2)"></circle></svg>
+            <div class="device-wrapper">
+              <div class="device" data-device="iPhoneX" data-orientation="portrait" data-color="black">
+                <div class="screen bg-black"><img class="screen-img" src="assets/img/screen-charge.png" alt="Stall Solana Pay QR screen" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seeker">
+    <div class="container px-4 px-lg-5">
+      <div class="row gx-5 align-items-center justify-content-center justify-content-lg-between">
+        <div class="col-12 col-lg-6">
+          <h2 class="display-5 lh-1 mb-4" data-i18n="seekerTitle">Made for Seeker</h2>
+          <p class="lead fw-normal text-muted mb-3" data-i18n="seekerP1">Stall connects through Mobile Wallet Adapter, so the key never leaves the wallet. On a Seeker the shop shows its .skr name instead of a long address, and a Seeker Genesis Token gives the stall a verified badge that buyers see on their receipt.</p>
+          <p class="lead fw-normal text-muted mb-0" data-i18n="seekerP2">CoinGecko powers every number: the live price in your currency, the 24 hour move that sets the lock window, the USDC peg check and the SKR price on the settings screen.</p>
+        </div>
+        <div class="col-sm-8 col-md-6 col-lg-5">
+          <div class="receipt">
+            <div class="r-head"><img src="assets/img/icon.png" alt="" width="40" height="40" /><div>stall.skr</div><small data-i18n="verified">Seeker verified</small></div>
+            <div class="r-line"><span data-i18n="rItem">Item</span><span data-i18n="rItemV">Flat white</span></div>
+            <div class="r-line"><span data-i18n="rPrice">Price</span><span>₺175.00</span></div>
+            <div class="r-line"><span data-i18n="rPaid">Paid with</span><span>0.060131 SOL</span></div>
+            <div class="r-line"><span data-i18n="rNet">Network</span><span>Solana devnet</span></div>
+            <div class="r-stamp" data-i18n="rStamp">Paid</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="try" class="bg-paper">
+    <div class="container px-4 px-lg-5">
+      <h2 class="display-5 lh-1 mb-3 text-center" data-i18n="tryTitle">Try it with one phone</h2>
+      <p class="lead text-muted text-center mb-5" data-i18n="trySub">Stall runs on Solana devnet, so testing costs nothing. You only need the APK and a Mobile Wallet Adapter wallet.</p>
+      <div class="row gx-4">
+        <div class="col-md-3 mb-4"><div class="tcard"><b>1</b><p data-i18n="t1">Install Stall and a wallet such as Solflare, Phantom or the Solana Mobile Fake Wallet, set to devnet.</p></div></div>
+        <div class="col-md-3 mb-4"><div class="tcard"><b>2</b><p data-i18n="t2">Open the Pay tab, connect your wallet and tap Get test SOL. My faucet sends devnet SOL in seconds.</p></div></div>
+        <div class="col-md-3 mb-4"><div class="tcard"><b>3</b><p data-i18n="t3">Tap Demo stall. A real order from my demo cafe opens with a CoinGecko price, and you approve it in the wallet.</p></div></div>
+        <div class="col-md-3 mb-4"><div class="tcard"><b>4</b><p data-i18n="t4">Watch the reference check confirm the transfer, then open the receipt on Solana Explorer.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink" id="download">
+    <div class="container px-4 px-lg-5 text-center">
+      <h2 class="text-white display-5 mb-3" data-i18n="dlTitle">Open your stall</h2>
+      <p class="text-white-50 mb-4" data-i18n="dlSub">Free and open source. Built for Seeker and any Android phone with a Solana wallet.</p>
+      <a class="btn btn-accent btn-lg rounded-pill px-4" href="https://github.com/kutluhaneth46/stall/releases/latest/download/stall.apk"><i class="bi-android2 me-2"></i><span data-i18n="ctaApk">Download the APK</span></a>
+      <div class="text-white-50 small mt-3" id="apkMeta" data-i18n="dlMeta">Version 1.0.0 · Android 7 or newer</div>
+    </div>
+  </section>
+
+  <footer class="footer text-center py-5">
+    <div class="container px-4 px-lg-5">
+      <div class="dev" data-i18n="developedBy">Developed by KutluhanEth</div>
+      <div class="social my-3">
+        <a href="https://x.com/kutluhaneth" aria-label="X"><i class="bi-twitter-x"></i></a>
+        <a href="https://t.me/kutluhaneth" aria-label="Telegram"><i class="bi-telegram"></i></a>
+        <a href="https://github.com/kutluhaneth46" aria-label="GitHub"><i class="bi-github"></i></a>
+        <a href="https://kutluhaneth.com" aria-label="Website"><i class="bi-globe2"></i></a>
+      </div>
+      <div class="small text-muted">
+        <a href="https://www.coingecko.com/en/api" data-i18n="attribution">Price data by CoinGecko</a>
+        <span class="mx-1">·</span><a href="privacy.html" data-i18n="privacy">Privacy</a>
+        <span class="mx-1">·</span><span data-i18n="credits">Landing page based on New Age by Start Bootstrap, MIT. App design inspired by the Makaryo Point Of Sales kit, CC BY 4.0.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/scripts.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

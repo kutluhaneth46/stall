@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/apk/(.*)", "headers": [{ "key": "content-type", "value": "application/vnd.android.package-archive" }] }
+  ]
+}

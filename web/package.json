@@ -1,0 +1,10 @@
+{
+  "name": "stall-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@solana-program/system": "^0.16.0",
+    "@solana/kit": "^8.6.0"
+  }
+}
